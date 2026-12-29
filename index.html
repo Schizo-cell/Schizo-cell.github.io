@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahnaf Aman Auvrow</title>
+<meta name="description" content="Portfolio of Ahnaf Aman Auvrow — Python developer, AI/ML and software engineering: projects, skills, experience and contact.">
+
+<style>
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --surface-2:#eceef2;
+  --ink:#12151c; --muted:#5a6270; --border:#dde1e8;
+  --accent:#2f54d1; --accent-ink:#ffffff;
+  --amber:#b4740e;
+  --code-bg:#11151c; --code-ink:#dfe4ee; --code-muted:#7d8aa3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0d13; --surface:#12151d; --surface-2:#171b25;
+    --ink:#e7eaf1; --muted:#8c93a4; --border:#262b37;
+    --accent:#7d97ff; --accent-ink:#0b0d13;
+    --amber:#e9b64a;
+    --code-bg:#070910; --code-ink:#dfe4ee; --code-muted:#6b7488;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0d13; --surface:#12151d; --surface-2:#171b25;
+  --ink:#e7eaf1; --muted:#8c93a4; --border:#262b37;
+  --accent:#7d97ff; --accent-ink:#0b0d13;
+  --amber:#e9b64a;
+  --code-bg:#070910; --code-ink:#dfe4ee; --code-muted:#6b7488;
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box}
+html,body{ margin:0; padding:0; }
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px; line-height:1.6;
+}
+h1,h2,h3,.display{ font-family:'Space Grotesk',system-ui,sans-serif; text-wrap:balance; }
+code,.mono,.tag,.stat-num,.eyebrow,.nav-mono{ font-family:'JetBrains Mono',ui-monospace,monospace; }
+a{ color:var(--accent); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+a:focus-visible,button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+img{max-width:100%}
+::selection{ background:var(--accent); color:var(--accent-ink); }
+
+.wrap{
+  max-width:920px; margin-inline:auto;
+  padding-left:max(20px, env(safe-area-inset-left,0px));
+  padding-right:max(20px, env(safe-area-inset-right,0px));
+}
+
+.topnav{
+  position:sticky; top:0; z-index:30;
+  background:rgba(243,244,247,0.88);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .topnav{ background:rgba(11,13,19,0.88); } }
+:root[data-theme="dark"] .topnav{ background:rgba(11,13,19,0.88); }
+.topnav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding-block:14px;
+}
+.brand{ font-weight:600; font-size:0.95rem; letter-spacing:0.01em; white-space:nowrap; }
+.brand .blink{ color:var(--accent); }
+.navlinks{ display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
+.navlinks button{
+  background:none; border:none; cursor:pointer; color:var(--muted);
+  font-family:'JetBrains Mono',monospace; font-size:0.78rem;
+  padding:7px 10px; border-radius:7px; transition:color .15s, background .15s;
+}
+.navlinks button:hover{ color:var(--ink); background:var(--surface-2); }
+.navlinks button.active{ color:var(--accent); background:var(--surface-2); }
+.theme-btn{
+  background:var(--surface-2); border:1px solid var(--border); color:var(--muted);
+  width:34px; height:34px; border-radius:8px; cursor:pointer; font-size:0.9rem;
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+
+main{ position:relative; }
+.stage{ position:relative; padding-block:56px; scroll-margin-top:70px; }
+.stage + .stage{ border-top:1px solid var(--border); }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:0.78rem; color:var(--amber); letter-spacing:0.02em;
+  margin-bottom:14px;
+}
+.eyebrow::before{ content:"//"; color:var(--muted); }
+
+.hero{
+  padding-block:clamp(64px,14vw,112px) 48px;
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(47,84,209,0.16), transparent 60%),
+    var(--bg);
+}
+.hero-inner{ max-width:720px; }
+.terminal{
+  background:var(--code-bg); border:1px solid var(--border); border-radius:10px;
+  padding:14px 16px; margin-bottom:28px; font-size:0.84rem; color:var(--code-ink);
+  display:inline-flex; flex-direction:column; gap:4px; max-width:100%; overflow-x:auto;
+}
+.terminal .dim{ color:var(--code-muted); }
+.terminal .amber{ color:var(--amber); }
+h1.name{ font-size:clamp(2.1rem,6vw,3.4rem); line-height:1.08; margin:0 0 10px; font-weight:600; }
+.role{ font-size:clamp(1.05rem,2.6vw,1.3rem); color:var(--muted); margin:0 0 22px; font-weight:500; }
+.summary{ max-width:60ch; color:var(--ink); opacity:0.92; }
+.hero-meta{ display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:26px; font-size:0.86rem; color:var(--muted); }
+.hero-meta span{ display:inline-flex; align-items:center; gap:6px; }
+.cta-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+.btn{
+  display:inline-flex; align-items:center; gap:7px; padding:10px 16px; border-radius:9px;
+  font-size:0.88rem; font-weight:500; border:1px solid var(--border); color:var(--ink);
+  background:var(--surface); transition:transform .12s, border-color .12s;
+}
+.btn:hover{ text-decoration:none; border-color:var(--accent); transform:translateY(-1px); }
+.btn.primary{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+
+.stats{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:1px;
+  background:var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden;
+  margin-top:40px;
+}
+.stat{ background:var(--surface); padding:18px 16px; min-width:0; }
+.stat-num{ font-size:1.5rem; color:var(--amber); font-weight:600; display:block; }
+.stat-label{ font-size:0.76rem; color:var(--muted); margin-top:4px; }
+
+.stage h2{ font-size:clamp(1.5rem,3.4vw,1.9rem); margin:0 0 6px; }
+.stage-sub{ color:var(--muted); max-width:62ch; margin-bottom:32px; }
+
+.about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:36px; }
+.about-grid p + p{ margin-top:14px; }
+.edu-list{ display:flex; flex-direction:column; gap:18px; }
+.edu-item{ border-left:2px solid var(--border); padding-left:16px; min-width:0; }
+.edu-item .deg{ font-weight:600; font-size:0.95rem; }
+.edu-item .inst{ color:var(--muted); font-size:0.85rem; margin-top:2px; }
+.edu-item .score{ font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--amber); margin-top:4px; }
+
+.skill-groups{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+.skill-card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; min-width:0; }
+.skill-card h3{ font-size:0.8rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:0 0 12px; font-family:'Inter',sans-serif; font-weight:600; }
+.tag-row{ display:flex; flex-wrap:wrap; gap:6px; }
+.tag{
+  font-size:0.74rem; padding:4px 9px; border-radius:6px; background:var(--surface-2);
+  border:1px solid var(--border); color:var(--ink); white-space:nowrap;
+}
+
+.proj-list{ display:flex; flex-direction:column; gap:20px; }
+.proj{
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:24px clamp(18px,4vw,28px); min-width:0;
+}
+.proj-head{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:baseline; }
+.proj-head h3{ font-size:1.12rem; margin:0; }
+.proj-year{ font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--muted); white-space:nowrap; }
+.proj-team{ font-size:0.8rem; color:var(--muted); margin-top:2px; }
+.proj p.desc{ margin-top:12px; max-width:72ch; }
+.proj ul.points{ margin:14px 0 0; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:7px; }
+.proj ul.points li{ padding-left:18px; position:relative; font-size:0.93rem; }
+.proj ul.points li::before{ content:"›"; position:absolute; left:0; color:var(--amber); font-weight:700; }
+.proj ul.points b{ color:var(--ink); font-weight:600; }
+.proj-footer{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:16px; align-items:center; }
+.result-chip{
+  font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--amber);
+  background:rgba(180,116,14,0.12); padding:5px 10px; border-radius:6px;
+  display:inline-flex; align-items:center; gap:6px; margin-top:4px;
+}
+.proj-links{ display:flex; gap:14px; flex-wrap:wrap; font-size:0.82rem; }
+.proj-links a{ display:inline-flex; align-items:center; gap:5px; }
+
+.more-projects{
+  background:var(--surface); border:1px dashed var(--border); border-radius:14px;
+  padding:20px clamp(18px,4vw,28px);
+}
+.more-projects h3{ font-size:0.95rem; margin:0 0 12px; }
+.more-list{ display:flex; flex-direction:column; gap:10px; }
+.more-list .mi{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 14px; font-size:0.88rem; border-top:1px solid var(--border); padding-top:10px; }
+.more-list .mi:first-child{ border-top:none; padding-top:0; }
+.more-list .mi .nm{ font-weight:500; }
+.more-list .mi .tc{ color:var(--muted); font-size:0.78rem; font-family:'JetBrains Mono',monospace; }
+
+.timeline{ display:flex; flex-direction:column; }
+.t-item{ display:grid; grid-template-columns:140px 1fr; gap:20px; padding-block:18px; border-top:1px solid var(--border); }
+.t-item:first-child{ border-top:none; }
+.t-when{ font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--muted); padding-top:3px; }
+.t-role{ font-weight:600; font-size:0.98rem; }
+.t-org{ color:var(--muted); font-size:0.86rem; margin-top:1px; }
+.t-item p{ margin-top:8px; font-size:0.92rem; }
+@media (max-width:540px){ .t-item{ grid-template-columns:1fr; gap:4px; } }
+
+.contact-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+.c-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:16px 18px; display:flex; flex-direction:column; gap:6px; min-width:0;
+}
+.c-card .lbl{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); }
+.c-card .val{ font-size:0.95rem; word-break:break-word; }
+.c-card button.copy{
+  align-self:flex-start; margin-top:4px; font-size:0.74rem; background:none; border:1px solid var(--border);
+  color:var(--muted); padding:4px 9px; border-radius:6px; cursor:pointer;
+}
+.c-card button.copy:hover{ color:var(--ink); border-color:var(--accent); }
+.c-card button.copy.copied{ color:var(--amber); border-color:var(--amber); }
+
+.refs{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:32px; }
+.ref{ border-left:2px solid var(--border); padding-left:14px; font-size:0.88rem; min-width:0; }
+.ref .rn{ font-weight:600; }
+.ref .rt{ color:var(--muted); font-size:0.82rem; margin-top:2px; }
+
+footer{ padding-block:32px; text-align:center; color:var(--muted); font-size:0.78rem; }
+
+@media (max-width:760px){
+  .about-grid{ grid-template-columns:1fr; }
+  .navlinks{ display:none; }
+}
+@media (prefers-reduced-motion:no-preference){
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+</head>
+<body>
+
+<div class="topnav">
+  <div class="wrap topnav-inner">
+    <div class="brand"><span class="blink">&gt;</span> auvrow<span class="blink">_</span></div>
+    <div class="navlinks" id="navlinks">
+      <button data-target="about">about</button>
+      <button data-target="skills">skills</button>
+      <button data-target="projects">projects</button>
+      <button data-target="experience">experience</button>
+      <button data-target="contact">contact</button>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">◐</button>
+  </div>
+</div>
+
+<main>
+  <section class="stage hero" id="hero">
+    <div class="wrap hero-inner">
+      <div class="terminal">
+        <div><span class="dim">$</span> whoami</div>
+        <div><span class="amber">ahnaf_aman_auvrow</span> <span class="dim">— python / ai-ml / software engineering</span></div>
+      </div>
+      <h1 class="name">Ahnaf Aman Auvrow</h1>
+      <p class="role">Python Developer &middot; AI / Machine Learning &middot; Software Engineering</p>
+      <p class="summary">I build leakage-safe ML pipelines and ship full-stack and desktop software end to end — database to interface. B.Sc. in Computer Science &amp; Engineering, AIUB (coursework complete, internship in progress). Currently finishing a journal paper and an undergraduate thesis aimed at 2027 publication, and looking for an AI/ML or software engineering role where I can build systems that matter.</p>
+      <div class="hero-meta">
+        <span>📍 Dhaka, Bangladesh</span>
+        <span>🎓 CSE, AIUB &middot; 2022–2026</span>
+        <span>🟢 Open to AI/ML &amp; software roles</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:amanahnaf800@gmail.com">✉ Email me</a>
+        <a class="btn" href="https://github.com/Schizo-cell" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahnaf-aman-auvrow-251857381/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://leetcode.com/u/Schizo-cell" target="_blank" rel="noopener">LeetCode ↗</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="stat-num">~600K</span><span class="stat-label">flight records modeled</span></div>
+        <div class="stat"><span class="stat-num">0.923</span><span class="stat-label">macro-F1, Bangla NLP</span></div>
+        <div class="stat"><span class="stat-num">49</span><span class="stat-label">automated tests, RDA-HAMS</span></div>
+        <div class="stat"><span class="stat-num">10+</span><span class="stat-label">live events organized</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage reveal" id="about">
+    <div class="wrap">
+      <div class="eyebrow">01_profile</div>
+      <h2>About &amp; education</h2>
+      <p class="stage-sub">What I actually spend time on, and where I studied it.</p>
+      <div class="about-grid">
+        <div>
+          <p>I specialize in Python-driven AI/ML and software development — most recently building time-aware, leakage-tested machine-learning pipelines, and before that full-stack web and desktop applications across PHP, C# and Java. I care about the unglamorous parts of ML work: provably clean train/test splits, preprocessing that only learns from training data, and automated tests that halt a pipeline the moment it leaks.</p>
+          <p>Outside coursework, I spent three years independently organizing underground live-music events in Rajshahi — booking artists, running logistics, owning the budget — which is where most of my project-management instincts actually came from.</p>
+        </div>
+        <div class="edu-list">
+          <div class="edu-item">
+            <div class="deg">B.Sc. in Computer Science &amp; Engineering</div>
+            <div class="inst">American International University&#8209;Bangladesh (AIUB), Dhaka &middot; 2022–2026</div>
+            <div class="score">CGPA 3.28 / 4.00</div>
+          </div>
+          <div class="edu-item">
+            <div class="deg">HSC (Science)</div>
+            <div class="inst">Varendra College, Rajshahi &middot; 2021</div>
+            <div class="score">GPA 5.00 / 5.00</div>
+          </div>
+          <div class="edu-item">
+            <div class="deg">SSC (Science)</div>
+            <div class="inst">Agrani School &amp; College, Rajshahi &middot; 2019</div>
+            <div class="score">GPA 5.00 / 5.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage reveal" id="skills">
+    <div class="wrap">
+      <div class="eyebrow">02_index</div>
+      <h2>Skill index</h2>
+      <p class="stage-sub">Grouped the way the stack actually gets used, not just alphabetized.</p>
+      <div class="skill-groups">
+        <div class="skill-card">
+          <h3>Languages</h3>
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">Java</span><span class="tag">C++</span>
+            <span class="tag">C#</span><span class="tag">JavaScript (ES6+)</span><span class="tag">PHP</span><span class="tag">SQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Machine Learning</h3>
+          <div class="tag-row">
+            <span class="tag">scikit-learn</span><span class="tag">Logistic Regression</span><span class="tag">KNN</span>
+            <span class="tag">Decision Trees</span><span class="tag">Random Forest</span><span class="tag">XGBoost</span>
+            <span class="tag">multi-class classification</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>ML Methodology &amp; Eval</h3>
+          <div class="tag-row">
+            <span class="tag">feature engineering</span><span class="tag">imputation</span><span class="tag">standardization</span>
+            <span class="tag">one-hot encoding</span><span class="tag">cross-validation</span><span class="tag">hyperparameter tuning</span>
+            <span class="tag">time-aware validation</span><span class="tag">leakage prevention</span><span class="tag">F1 / precision / recall</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Explainable AI &amp; MLOps</h3>
+          <div class="tag-row">
+            <span class="tag">SHAP</span><span class="tag">LIME</span><span class="tag">MLflow</span><span class="tag">model deployment</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Backend &amp; Web</h3>
+          <div class="tag-row">
+            <span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">PHP backend</span>
+            <span class="tag">sessions &amp; auth</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">XAMPP</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Databases</h3>
+          <div class="tag-row">
+            <span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">schema design</span>
+            <span class="tag">CRUD</span><span class="tag">joins</span><span class="tag">stored procedures</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Data Analysis</h3>
+          <div class="tag-row">
+            <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span>
+            <span class="tag">EDA</span><span class="tag">Jupyter / Anaconda</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Core CS</h3>
+          <div class="tag-row">
+            <span class="tag">OOP</span><span class="tag">DSA</span><span class="tag">trees</span><span class="tag">sorting / searching</span>
+            <span class="tag">OOAD &amp; UML</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Testing &amp; Tooling</h3>
+          <div class="tag-row">
+            <span class="tag">Pytest</span><span class="tag">unit testing</span><span class="tag">Git / GitHub</span>
+            <span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">Visual Studio</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Applications &amp; Automation</h3>
+          <div class="tag-row">
+            <span class="tag">C# WinForms</span><span class="tag">Java GUI</span><span class="tag">n8n</span>
+            <span class="tag">prompt engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage reveal" id="projects">
+    <div class="wrap">
+      <div class="eyebrow">03_pipeline</div>
+      <h2>Projects</h2>
+      <p class="stage-sub">Five builds, staged like a pipeline — from prediction research down to a desktop tool.</p>
+      <div class="proj-list">
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3>Flight Delay Prediction &amp; Pathway Classification</h3>
+            <span class="proj-year">2026</span>
+          </div>
+          <div class="proj-team">Team of 4 &middot; owned splitting, preprocessing, validation &amp; EDA</div>
+          <p class="desc">Three-class delay prediction (on-time / minor / major) across roughly 600,000 flights, built around a leak-free, time-aware pipeline rather than a single best model.</p>
+          <ul class="points">
+            <li><b>Time-aware split</b> — whole-day, date-based train/test split with assertions for zero shared dates and correct ordering.</li>
+            <li><b>Leak-free preprocessing</b> — hand-built fit/transform workflow (median imputation, standardization, top-N one-hot with an "OTHER" bucket) fit on training data only.</li>
+            <li><b>Automated leakage tests</b> — a PASS/FAIL suite (banned post-departure columns, train-only statistics, date overlap) that halts the pipeline on failure.</li>
+            <li><b>Finding</b> — ~21% of test flights share an identical feature profile with training flights, sometimes with different outcomes — capping achievable accuracy regardless of model.</li>
+          </ul>
+          <div class="proj-footer">
+            <div class="result-chip">Random forest: macro-F1 0.375 (54.7% acc) — more balanced recall than baselines with higher raw accuracy</div>
+            <div class="proj-links"><a href="https://github.com/arefin180/PIP-Final-Project---Flight-Delay-Prediction-Pathway-Classification-" target="_blank" rel="noopener">Repo ↗</a></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3>Bangla News Category Classification with Classical Text Representations</h3>
+            <span class="proj-year">2026</span>
+          </div>
+          <div class="proj-team">Team of 2 &middot; NLP course project, co-authored IEEE-format report</div>
+          <p class="desc">Classified 12,000 Prothom Alo Bangla news articles into 6 balanced categories, comparing classical text representations end to end.</p>
+          <ul class="points">
+            <li><b>Bangla NLP pipeline</b> — reusable preprocessing (Unicode normalization, regex cleaning, BNLP tokenization, stop-word removal), validated with an ablation study.</li>
+            <li><b>8 systems compared</b> — Bag-of-Words, TF-IDF and averaged Word2Vec against Naive Bayes and Logistic Regression.</li>
+            <li><b>Error analysis</b> — hand-categorized 25 misclassified articles into 5 error types; most errors traced to genuinely overlapping topics, not model weakness.</li>
+          </ul>
+          <div class="proj-footer">
+            <div class="result-chip">Best system (TF-IDF 1–2grams + Logistic Regression): 0.923 macro-F1 vs. 0.048 majority baseline</div>
+            <div class="proj-links">
+              <a href="https://colab.research.google.com/drive/1lVUFL6REJXObTU_W6NmqcTlU42u15RoW?usp=sharing" target="_blank" rel="noopener">Notebook ↗</a>
+              <a href="https://github.com/Schizo-cell/Bangla-News-Category-Classification-with-Classical-Text-Representations" target="_blank" rel="noopener">Repo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3>RDA-HAMS — Rural Doctor Appointment &amp; Health Advice Platform</h3>
+            <span class="proj-year">2026 · in progress</span>
+          </div>
+          <div class="proj-team">Solo build &middot; Flask / scikit-learn / SQLite</div>
+          <p class="desc">Bridges the healthcare gap in rural Bangladesh by connecting patients with doctors remotely: a patient portal with AI symptom triage (Bangla/English), a doctor dashboard for consultations and digital prescriptions, slot management, and SMS notifications.</p>
+          <ul class="points">
+            <li><b>Completed</b> — booking system, ML triage model, digital prescriptions, notifications, admin/volunteer roles, security hardening.</li>
+            <li><b>In progress</b> — real-data collection, a doctor pilot test, and deployment.</li>
+          </ul>
+          <div class="proj-footer">
+            <div class="result-chip">49 automated tests passing</div>
+            <div class="proj-links"><a href="https://github.com/Schizo-cell/Project-RDA-HAMS" target="_blank" rel="noopener">Repo ↗</a></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3>Salon Service Management System</h3>
+            <span class="proj-year">2026</span>
+          </div>
+          <div class="proj-team">Full-stack web application &middot; PHP / SQL Server</div>
+          <p class="desc">Replaces manual appointment books with online booking, rescheduling and cancellation. An admin panel manages services, pricing, staff schedules and assignments, with client history kept in SQL Server and a PHP backend handling forms, sessions and database access.</p>
+          <div class="proj-footer">
+            <div></div>
+            <div class="proj-links"><a href="https://github.com/Schizo-cell/Saloon-Service-Management-System" target="_blank" rel="noopener">Repo ↗</a></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3>BudgetLens — Personal Expense Tracker &amp; Analyzer</h3>
+            <span class="proj-year">2026</span>
+          </div>
+          <div class="proj-team">Desktop application &middot; Python / Tkinter / NumPy</div>
+          <p class="desc">A Tkinter desktop GUI over an OOP Expense/BudgetTracker model, built so tracking spend doesn't require a spreadsheet or a paid app. Records can be added, searched, updated and deleted in BDT or USD with automatic conversion, shown in a sortable table with a category bar chart; an editable monthly budget limit triggers over-budget warnings, and JSON persistence validates against invalid or corrupted data.</p>
+          <ul class="points">
+            <li><b>Analysis</b> — NumPy-driven stats: total, average, standard deviation, highest/lowest expense, category summaries, monthly average spend.</li>
+          </ul>
+          <div class="proj-footer">
+            <div></div>
+            <div class="proj-links"><a href="https://github.com/Schizo-cell/budgetlens" target="_blank" rel="noopener">Repo ↗</a></div>
+          </div>
+        </article>
+
+        <div class="more-projects">
+          <h3>Additional projects</h3>
+          <div class="more-list">
+            <div class="mi"><span class="nm">Computer Shop Management System</span><span class="tc">C# · SQL Server · WinForms</span></div>
+            <div class="mi"><span class="nm">Exam Schedule Finder</span><span class="tc">PHP · SQL Server · in progress</span></div>
+            <div class="mi"><span class="nm">Electricity Billing System</span><span class="tc">Java · file I/O</span></div>
+            <div class="mi"><span class="nm">Response Time Challenge Game</span><span class="tc">JavaScript</span></div>
+            <div class="mi"><span class="nm">Shurokkha Safety App</span><span class="tc">Flask · scikit-learn · SQLite · PWA · in progress</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="stage reveal" id="experience">
+    <div class="wrap">
+      <div class="eyebrow">04_log</div>
+      <h2>Experience &amp; leadership</h2>
+      <p class="stage-sub">Mostly self-started — organizing things before I had a team to assign it to.</p>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-when">2019 – 2022</div>
+          <div>
+            <div class="t-role">Underground Band Music Organizer</div>
+            <div class="t-org">Rajshahi</div>
+            <p>Independently organized 10+ live music events over three years — artist bookings, venue arrangements, event logistics, budgeting and operational planning.</p>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-when">2019 – 2021</div>
+          <div>
+            <div class="t-role">Lead Organizer</div>
+            <div class="t-org">Varendra College, Rajshahi</div>
+            <p>Planned and executed college-level events, coordinating teams on the ground.</p>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="t-when">2023 – 2025</div>
+          <div>
+            <div class="t-role">General Member</div>
+            <div class="t-org">AIUB Computer Club</div>
+            <p>Active in programming discussions and peer learning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage reveal" id="contact">
+    <div class="wrap">
+      <div class="eyebrow">05_connect</div>
+      <h2>Get in touch</h2>
+      <p class="stage-sub">Open to AI/ML and software engineering roles — reach out directly or through any of these.</p>
+      <div class="contact-grid">
+        <div class="c-card">
+          <span class="lbl">Email</span>
+          <span class="val mono">amanahnaf800@gmail.com</span>
+          <button class="copy" data-copy="amanahnaf800@gmail.com">Copy</button>
+        </div>
+        <div class="c-card">
+          <span class="lbl">Phone</span>
+          <span class="val mono">+880 1796720079</span>
+          <button class="copy" data-copy="+8801796720079">Copy</button>
+        </div>
+        <div class="c-card">
+          <span class="lbl">Location</span>
+          <span class="val">Dhaka, Bangladesh</span>
+        </div>
+        <div class="c-card">
+          <span class="lbl">Elsewhere</span>
+          <span class="val"><a href="https://github.com/Schizo-cell" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ahnaf-aman-auvrow-251857381/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://leetcode.com/u/Schizo-cell" target="_blank" rel="noopener">LeetCode</a></span>
+        </div>
+      </div>
+
+      <div class="refs">
+        <div class="ref">
+          <div class="rn">Prof. Dr. Dip Nandi</div>
+          <div class="rt">Professor &amp; Dean, Dept. of Computer Science &amp; Engineering, AIUB</div>
+        </div>
+        <div class="ref">
+          <div class="rn">Dr. Muhammad Firoz Mridha</div>
+          <div class="rt">Professor &amp; Head of Undergraduate Program, Dept. of Computer Science &amp; Engineering, AIUB</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Ahnaf Aman Auvrow &middot; Dhaka, Bangladesh</footer>
+
+<script>
+(function(){
+  try{
+    var saved = localStorage.getItem('theme');
+    if(saved) document.documentElement.setAttribute('data-theme', saved);
+  }catch(e){}
+
+  var themeBtn = document.getElementById('themeBtn');
+  function currentIsDark(){
+    var t = document.documentElement.getAttribute('data-theme');
+    if(t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = currentIsDark() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('theme', next); }catch(e){}
+  });
+
+  var sections = ['hero','about','skills','projects','experience','contact'];
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('#navlinks button'));
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.getAttribute('data-target'));
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.id;
+          buttons.forEach(function(b){
+            b.classList.toggle('active', b.getAttribute('data-target') === id);
+          });
+        }
+      });
+    }, {rootMargin:'-40% 0px -50% 0px'});
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) obs.observe(el);
+    });
+  }
+
+  if('IntersectionObserver' in window){
+    var revealObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ revealObs.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  document.querySelectorAll('button.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      function done(){
+        var orig = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){
+          try{
+            var r = document.createRange(); var sel = window.getSelection();
+            var span = document.createElement('span'); span.textContent = text;
+            document.body.appendChild(span); r.selectNode(span); sel.removeAllRanges(); sel.addRange(r);
+            document.body.removeChild(span);
+          }catch(e){}
+        });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
